@@ -1,6 +1,13 @@
 The steps below describe how to release version x.y.z
 
-* Make sure that both the branch `master` and `CoCalc` contain the version you want to release. Especially, make sure that `master` is merged into `CoCalc`. If changes were made in the `spkg` folder, the merge cannot be done automatically, since that folder is removed in `CoCalc`. Just `git rm` the files and then commit.
+* Make sure that both the branch `master` and `CoCalc` contain the version you want to release. Especially, make sure that `master` is merged into `CoCalc`. If changes were made in the `spkg` folder, the merge cannot be done automatically, since that folder is removed in `CoCalc`. Just `git rm` the files and then commit. Usually this workflow will consist of the following commands. (Do not forget to remove the list of conflicting files from the commit message when doing the final commit.)
+```
+$ git checkout CoCalc
+$ git merge master
+$ git rm spkg/README.md
+$ git rm spkg/conjecturing/package-version.txt
+$ git commit
+```
 * Update the version information in the folder `spkg`
   * Switch to the branch `master`
   * Change the version in `spkg/README.md` to x.y.z
